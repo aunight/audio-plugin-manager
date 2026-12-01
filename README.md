@@ -28,6 +28,27 @@ Audio Plugin Manager 是一套以 Ableton Live（`.als`）專案為主的 AI 技
 
 動手前請先備份專案並檢查範例路徑。搬移或升級後，請在 Ableton Live 開啟專案，確認外掛、預設、取樣檔和自動化都正確，再核對播放結果。
 
+### 安裝與開始使用
+
+1. 安裝 Git 和 Python 3，並在終端機確認 `git --version` 與 `python --version` 可執行。附帶的 Python 腳本使用標準函式庫。
+2. 在 Windows PowerShell 下載技能。以下位置與技能文件中的範例路徑一致。
+
+   ```powershell
+   New-Item -ItemType Directory -Force D:/Skills
+   git clone https://github.com/aunight/audio-plugin-manager.git D:/Skills/audio-plugin-manager
+   ```
+
+3. 依使用的 AI 工具設定技能目錄，讓它能讀取 `D:/Skills/audio-plugin-manager/SKILL.md`，接著重新載入技能或開啟新對話。技能安裝位置與載入方式依工具而異。
+4. 請 AI 助理使用 audio-plugin-manager 協助盤點或搬移外掛。也可以直接執行腳本查看參數。
+
+   ```powershell
+   python D:/Skills/audio-plugin-manager/scripts/batch_upgrade_als.py --help
+   python D:/Skills/audio-plugin-manager/scripts/cross_os_converter.py --help
+   python D:/Skills/audio-plugin-manager/scripts/extract_fxp_chunk.py --help
+   ```
+
+執行前請依自己的環境調整路徑。`scripts/audit_plugins.py` 的掃描資料夾目前寫在檔案內，請先修改 `plugin_dirs` 和 `projects_dir`。完整流程與範例請見 [SKILL.md](SKILL.md)。
+
 ### 實測狀態與免責聲明
 
 - **批次升級與跨系統搬移**：作者先前已實測這兩項流程，測試過的專案皆可正常使用。其他外掛版本與專案組合尚未全面驗證。
@@ -49,6 +70,27 @@ Audio Plugin Manager 是一套面向 Ableton Live 工程（`.als`）的 AI 技�
 - **集成 Max for Live**：介绍如何使用 `vst~` 将 VST2 或 VST3 插件封装为 `.amxd` 设备，以便在 Live 的设备面板上操作常用参数并为其设置自动化。
 
 开始前请备份工程并检查示例中的路径。迁移或升级后，请在 Ableton Live 中打开工程，检查插件、预设、采样文件和自动化，并试听确认。
+
+### 安装和开始使用
+
+1. 安装 Git 和 Python 3，在终端确认 `git --version` 和 `python --version` 能够运行。附带的 Python 脚本使用标准库。
+2. 在 Windows PowerShell 中下载技能。以下位置与技能文档中的示例路径一致。
+
+   ```powershell
+   New-Item -ItemType Directory -Force D:/Skills
+   git clone https://github.com/aunight/audio-plugin-manager.git D:/Skills/audio-plugin-manager
+   ```
+
+3. 根据所用 AI 工具设置技能目录，使其能够读取 `D:/Skills/audio-plugin-manager/SKILL.md`，然后重新加载技能或开启新对话。安装位置和加载方式因工具而异。
+4. 请 AI 助手使用 audio-plugin-manager 协助盘点或迁移插件。也可以直接运行脚本查看参数。
+
+   ```powershell
+   python D:/Skills/audio-plugin-manager/scripts/batch_upgrade_als.py --help
+   python D:/Skills/audio-plugin-manager/scripts/cross_os_converter.py --help
+   python D:/Skills/audio-plugin-manager/scripts/extract_fxp_chunk.py --help
+   ```
+
+运行前请根据自己的环境调整路径。`scripts/audit_plugins.py` 的扫描目录目前写在文件中，请先修改 `plugin_dirs` 和 `projects_dir`。完整流程和示例请参阅 [SKILL.md](SKILL.md)。
 
 ### 测试状态与免责声明
 
@@ -72,6 +114,27 @@ Audio Plugin Manager is an AI agent skill and a set of Python tools for maintain
 
 Back up your Live Sets and review the example paths before running scripts. After a migration, open the Set in Live and verify the plugins, presets, samples, and automation before checking playback.
 
+### Installation and getting started
+
+1. Install Git and Python 3. Verify `git --version` and `python --version` in a terminal. The included Python scripts use the standard library.
+2. Clone the skill in Windows PowerShell. This location matches the paths in the skill guide.
+
+   ```powershell
+   New-Item -ItemType Directory -Force D:/Skills
+   git clone https://github.com/aunight/audio-plugin-manager.git D:/Skills/audio-plugin-manager
+   ```
+
+3. Configure your AI tool to read `D:/Skills/audio-plugin-manager/SKILL.md` as a skill, then reload its skills or start a new conversation. Installation and discovery vary by tool.
+4. Ask the assistant to use audio-plugin-manager to audit or migrate plugins. You can also inspect the scripts' options directly.
+
+   ```powershell
+   python D:/Skills/audio-plugin-manager/scripts/batch_upgrade_als.py --help
+   python D:/Skills/audio-plugin-manager/scripts/cross_os_converter.py --help
+   python D:/Skills/audio-plugin-manager/scripts/extract_fxp_chunk.py --help
+   ```
+
+Adjust the example paths for your system before running anything. The scan directories in `scripts/audit_plugins.py` are currently hard-coded. Edit `plugin_dirs` and `projects_dir` first. See [SKILL.md](SKILL.md) for workflows and examples.
+
 ### Test status and disclaimer
 
 - **Batch upgrades and cross-platform migration.** The author previously tested both workflows, and the projects tested worked as expected. Other plugin versions and project combinations still need broader testing.
@@ -93,6 +156,27 @@ Audio Plugin Manager は、Ableton Live の Live セット（`.als`）とオー�
 - **Max for Live との連携**：`vst~` で VST2／VST3 を `.amxd` デバイスに組み込み、よく使うパラメーターを Live のデバイスパネルで操作・オートメーションする手順を紹介します。
 
 作業前に Live セットをバックアップし、サンプルコマンドのパスを確認してください。移行後は Live でセットを開き、プラグイン、プリセット、サンプル、オートメーションと再生結果を確認してください。
+
+### インストールと使い方
+
+1. Git と Python 3 をインストールし、ターミナルで `git --version` と `python --version` が実行できることを確認します。付属の Python スクリプトは標準ライブラリを使用します。
+2. Windows PowerShell でスキルをダウンロードします。以下の保存先はスキルガイドのサンプルパスと一致します。
+
+   ```powershell
+   New-Item -ItemType Directory -Force D:/Skills
+   git clone https://github.com/aunight/audio-plugin-manager.git D:/Skills/audio-plugin-manager
+   ```
+
+3. 使用する AI ツールが `D:/Skills/audio-plugin-manager/SKILL.md` をスキルとして読み込めるように設定し、スキルを再読み込みするか新しい会話を始めます。設定方法はツールによって異なります。
+4. AI アシスタントに audio-plugin-manager を使ったプラグインの調査や移行を依頼します。スクリプトの引数は直接確認することもできます。
+
+   ```powershell
+   python D:/Skills/audio-plugin-manager/scripts/batch_upgrade_als.py --help
+   python D:/Skills/audio-plugin-manager/scripts/cross_os_converter.py --help
+   python D:/Skills/audio-plugin-manager/scripts/extract_fxp_chunk.py --help
+   ```
+
+実行前にサンプルパスをご自身の環境に合わせて変更してください。`scripts/audit_plugins.py` の検索先はファイル内に固定されているため、`plugin_dirs` と `projects_dir` を先に編集します。詳しい手順と例は [SKILL.md](SKILL.md) を参照してください。
 
 ### 動作確認状況と免責事項
 
