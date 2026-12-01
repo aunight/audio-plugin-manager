@@ -1,8 +1,22 @@
-# Audio Plugin Manager
+# ![Audio Plugin Manager for Ableton Live](assets/audio-plugin-manager.png)
 
-[繁體中文](#繁體中文) · [简体中文](#简体中文) · [English](#english) · [日本語](#日本語)
+<p align="center">
+  <a href="#繁體中文"><strong>繁體中文</strong></a> ·
+  <a href="#简体中文"><strong>简体中文</strong></a> ·
+  <a href="#english"><strong>English</strong></a> ·
+  <a href="#日本語"><strong>日本語</strong></a>
+</p>
 
-[SKILL.md](SKILL.md) · [Python scripts](scripts/) · [Technical references](references/)
+<p align="center">
+  <a href="SKILL.md">Skill guide</a> ·
+  <a href="scripts/">Python scripts</a> ·
+  <a href="references/">Technical references</a>
+</p>
+
+| Audit plugins | Migrate Live Sets | Recover presets |
+| --- | --- | --- |
+| Find duplicates and check plugin use in projects. | Upgrade supported plugins and update sample paths across Windows and macOS. | Extract `.fxp` presets from supported VST2 device states. |
+| [Audit script](scripts/audit_plugins.py) | [Upgrade script](scripts/batch_upgrade_als.py) · [OS converter](scripts/cross_os_converter.py) | [FXP extraction script](scripts/extract_fxp_chunk.py) |
 
 ## 繁體中文
 
@@ -43,3 +57,7 @@ Audio Plugin Manager は、Ableton Live の Live セット（`.als`）とオー�
 - **Max for Live との連携**：`vst~` で VST2／VST3 を `.amxd` デバイスに組み込み、よく使うパラメーターを Live のデバイスパネルで操作・オートメーションする手順を紹介します。
 
 作業前に Live セットをバックアップし、サンプルコマンドのパスを確認してください。移行後は Live でセットを開き、プラグイン、プリセット、サンプル、オートメーションと再生結果を確認してください。
+
+---
+
+Ableton Live and Max for Live are trademarks of Ableton AG.
