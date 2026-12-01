@@ -1,6 +1,14 @@
 # ![Audio Plugin Manager for Ableton Live](assets/audio-plugin-manager.png)
 
 <p align="center">
+  <img alt="Skill: AI agent" src="https://img.shields.io/badge/Skill-AI%20agent-31aa91?style=flat-square">
+  <img alt="Language: Python 3" src="https://img.shields.io/badge/Language-Python%203-3776ab?style=flat-square">
+  <img alt="DAW: Ableton Live and Studio One" src="https://img.shields.io/badge/DAW-Ableton%20Live%20%7C%20Studio%20One-557c83?style=flat-square">
+  <img alt="Formats: VST2, VST3 and CLAP" src="https://img.shields.io/badge/Formats-VST2%20%7C%20VST3%20%7C%20CLAP-7858b8?style=flat-square">
+  <img alt="Documentation: four languages" src="https://img.shields.io/badge/Docs-4%20languages-d78a45?style=flat-square">
+</p>
+
+<p align="center">
   <a href="#繁體中文"><strong>繁體中文</strong></a> ·
   <a href="#简体中文"><strong>简体中文</strong></a> ·
   <a href="#english"><strong>English</strong></a> ·
