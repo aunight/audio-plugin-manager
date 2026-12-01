@@ -38,6 +38,8 @@ Audio Plugin Manager 是一套以 Ableton Live（`.als`）專案為主的 AI 技
 
 ### 安裝與開始使用
 
+已在 Antigravity 桌面版與 Codex 桌面版測試。其他支援載入 SKILL.md 技能的 AI 工具理論上也可使用，目前尚未測試。
+
 1. 安裝 Git 和 Python 3，並在終端機確認 `git --version` 與 `python --version` 可執行。附帶的 Python 腳本使用標準函式庫。
 2. 在 Windows PowerShell 下載技能。以下位置與技能文件中的範例路徑一致。
 
@@ -80,6 +82,8 @@ Audio Plugin Manager 是一套面向 Ableton Live 工程（`.als`）的 AI 技�
 开始前请备份工程并检查示例中的路径。迁移或升级后，请在 Ableton Live 中打开工程，检查插件、预设、采样文件和自动化，并试听确认。
 
 ### 安装和开始使用
+
+已在 Antigravity 桌面版和 Codex 桌面版测试。其他支持加载 SKILL.md 技能的 AI 工具理论上也可使用，目前尚未测试。
 
 1. 安装 Git 和 Python 3，在终端确认 `git --version` 和 `python --version` 能够运行。附带的 Python 脚本使用标准库。
 2. 在 Windows PowerShell 中下载技能。以下位置与技能文档中的示例路径一致。
@@ -124,6 +128,8 @@ Back up your Live Sets and review the example paths before running scripts. Afte
 
 ### Installation and getting started
 
+Tested with the Antigravity and Codex desktop apps. Other AI tools that can load SKILL.md skills should also be compatible, but have not been tested.
+
 1. Install Git and Python 3. Verify `git --version` and `python --version` in a terminal. The included Python scripts use the standard library.
 2. Clone the skill in Windows PowerShell. This location matches the paths in the skill guide.
 
@@ -166,6 +172,8 @@ Audio Plugin Manager は、Ableton Live の Live セット（`.als`）とオー�
 作業前に Live セットをバックアップし、サンプルコマンドのパスを確認してください。移行後は Live でセットを開き、プラグイン、プリセット、サンプル、オートメーションと再生結果を確認してください。
 
 ### インストールと使い方
+
+Antigravity と Codex のデスクトップアプリで動作確認済みです。SKILL.md スキルを読み込める他の AI ツールでも理論上は利用できますが、現時点では未検証です。
 
 1. Git と Python 3 をインストールし、ターミナルで `git --version` と `python --version` が実行できることを確認します。付属の Python スクリプトは標準ライブラリを使用します。
 2. Windows PowerShell でスキルをダウンロードします。以下の保存先はスキルガイドのサンプルパスと一致します。
