@@ -2,10 +2,13 @@
 
 <p align="center">
   <img alt="Skill: AI agent" src="https://img.shields.io/badge/Skill-AI%20agent-31aa91?style=flat-square">
-  <img alt="Language: Python 3" src="https://img.shields.io/badge/Language-Python%203-3776ab?style=flat-square">
+  <img alt="Language: Python 3" src="https://img.shields.io/badge/Language-Python%203-3776ab?style=flat-square&logo=python&logoColor=white">
   <img alt="DAW: Ableton Live and Studio One" src="https://img.shields.io/badge/DAW-Ableton%20Live%20%7C%20Studio%20One-557c83?style=flat-square">
   <img alt="Formats: VST2, VST3 and CLAP" src="https://img.shields.io/badge/Formats-VST2%20%7C%20VST3%20%7C%20CLAP-7858b8?style=flat-square">
   <img alt="Documentation: four languages" src="https://img.shields.io/badge/Docs-4%20languages-d78a45?style=flat-square">
+  <img alt="Tested: Antigravity desktop" src="https://img.shields.io/badge/Antigravity-Desktop%20tested-4285F4?style=flat-square&logo=google&logoColor=white">
+  <img alt="Tested: Codex desktop" src="https://img.shields.io/badge/Codex-Desktop%20tested-168b73?style=flat-square&logo=openai&logoColor=white">
+  <img alt="Claude Code: untested" src="https://img.shields.io/badge/Claude%20Code-Untested-d97757?style=flat-square&logo=claude&logoColor=white">
 </p>
 
 <p align="center">
@@ -38,7 +41,7 @@ Audio Plugin Manager 是一套以 Ableton Live（`.als`）專案為主的 AI 技
 
 ### 安裝與開始使用
 
-已在 Antigravity 桌面版與 Codex 桌面版測試。其他支援載入 SKILL.md 技能的 AI 工具理論上也可使用，目前尚未測試。
+已在 Antigravity 桌面版與 Codex 桌面版測試。Claude Code 支援 SKILL.md 技能，理論上也可使用，目前尚未實測。其他支援載入 SKILL.md 技能的 AI 工具理論上也可使用，目前尚未測試。
 
 1. 安裝 Git 和 Python 3，並在終端機確認 `git --version` 與 `python --version` 可執行。附帶的 Python 腳本使用標準函式庫。
 2. 在 Windows PowerShell 下載技能。以下位置與技能文件中的範例路徑一致。
@@ -83,7 +86,7 @@ Audio Plugin Manager 是一套面向 Ableton Live 工程（`.als`）的 AI 技�
 
 ### 安装和开始使用
 
-已在 Antigravity 桌面版和 Codex 桌面版测试。其他支持加载 SKILL.md 技能的 AI 工具理论上也可使用，目前尚未测试。
+已在 Antigravity 桌面版和 Codex 桌面版测试。Claude Code 支持 SKILL.md 技能，理论上也可使用，目前尚未实测。其他支持加载 SKILL.md 技能的 AI 工具理论上也可使用，目前尚未测试。
 
 1. 安装 Git 和 Python 3，在终端确认 `git --version` 和 `python --version` 能够运行。附带的 Python 脚本使用标准库。
 2. 在 Windows PowerShell 中下载技能。以下位置与技能文档中的示例路径一致。
@@ -128,7 +131,7 @@ Back up your Live Sets and review the example paths before running scripts. Afte
 
 ### Installation and getting started
 
-Tested with the Antigravity and Codex desktop apps. Other AI tools that can load SKILL.md skills should also be compatible, but have not been tested.
+Tested with the Antigravity and Codex desktop apps. Claude Code supports SKILL.md skills and should be compatible, but has not been tested. Other AI tools that can load SKILL.md skills should also be compatible, but have not been tested.
 
 1. Install Git and Python 3. Verify `git --version` and `python --version` in a terminal. The included Python scripts use the standard library.
 2. Clone the skill in Windows PowerShell. This location matches the paths in the skill guide.
@@ -173,7 +176,7 @@ Audio Plugin Manager は、Ableton Live の Live セット（`.als`）とオー�
 
 ### インストールと使い方
 
-Antigravity と Codex のデスクトップアプリで動作確認済みです。SKILL.md スキルを読み込める他の AI ツールでも理論上は利用できますが、現時点では未検証です。
+Antigravity と Codex のデスクトップアプリで動作確認済みです。Claude Code は SKILL.md スキルに対応しており、理論上は利用できますが、未検証です。SKILL.md スキルを読み込める他の AI ツールでも理論上は利用できますが、現時点では未検証です。
 
 1. Git と Python 3 をインストールし、ターミナルで `git --version` と `python --version` が実行できることを確認します。付属の Python スクリプトは標準ライブラリを使用します。
 2. Windows PowerShell でスキルをダウンロードします。以下の保存先はスキルガイドのサンプルパスと一致します。
