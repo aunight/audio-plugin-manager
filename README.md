@@ -28,6 +28,18 @@ Audio Plugin Manager 是一套以 Ableton Live（`.als`）專案為主的 AI 技
 
 動手前請先備份專案並檢查範例路徑。搬移或升級後，請在 Ableton Live 開啟專案，確認外掛、預設、取樣檔和自動化都正確，再核對播放結果。
 
+### 實測狀態與免責聲明
+
+- **批次升級與跨系統搬移**：作者先前已實測這兩項流程，測試過的專案皆可正常使用。其他外掛版本與專案組合尚未全面驗證。
+- **自動備份**：升級前會自動在原始 `.als` 旁建立 `.als.bak_upg`，跨系統轉換前則建立 `.als.bak_os`。同名備份已存在時會保留原檔。升級時若加上 `--backup-dir`，會額外將本次處理前的 `.als` 複製到指定資料夾。自動備份涵蓋 `.als`，操作前請另外備份整個專案資料夾與外部素材。
+- **Serum 1 → Serum 2 預設**：可將 Ableton Live 內 Serum 1（VST2）的預設匯出為 `.fxp`，供 Serum 2 載入。匯出會完整保留原始預設資料中儲存的所有音色參數數值。載入後請核對參數與播放結果，並確認自訂波表或其他外部素材可用。
+- **Studio One**：也適用於 Studio One 的外掛搬移與重新掃描流程。Serum 2 可在 Studio One 載入匯出的 `.fxp`。本儲存庫的專案改寫腳本支援 Ableton Live 的 `.als` 格式。
+- **Max for Live**：外掛封裝尚未全面實證。介面、參數映射或自動化可能因外掛而異，建議先在專案副本中測試。
+
+本工具依現況提供。部分功能可能出現相容性問題，使用者須自行確認變更及播放結果。
+
+相容性參考：[Xfer Records 的 Serum 2 升級說明](https://support.xferrecords.com/article/58-how-to-upgrade-from-serum-1-to-serum-2)。
+
 ## 简体中文
 
 Audio Plugin Manager 是一套面向 Ableton Live 工程（`.als`）的 AI 技能和 Python 工具。它可以扫描 VST2、VST3 和 CLAP 音频插件，核对工程中的插件使用情况，并找出重复安装的插件。
@@ -37,6 +49,18 @@ Audio Plugin Manager 是一套面向 Ableton Live 工程（`.als`）的 AI 技�
 - **集成 Max for Live**：介绍如何使用 `vst~` 将 VST2 或 VST3 插件封装为 `.amxd` 设备，以便在 Live 的设备面板上操作常用参数并为其设置自动化。
 
 开始前请备份工程并检查示例中的路径。迁移或升级后，请在 Ableton Live 中打开工程，检查插件、预设、采样文件和自动化，并试听确认。
+
+### 测试状态与免责声明
+
+- **批量升级和跨系统迁移**：作者此前已实际测试这两项流程，测试过的工程均可正常使用。其他插件版本和工程组合尚未得到全面验证。
+- **自动备份**：升级前会自动在原始 `.als` 旁创建 `.als.bak_upg`，跨系统转换前则创建 `.als.bak_os`。如果同名备份已经存在，会保留原有备份。升级时加上 `--backup-dir`，会额外将本次处理前的 `.als` 复制到指定文件夹。自动备份覆盖 `.als` 文件，操作前请另外备份整个工程文件夹及外部素材。
+- **Serum 1 → Serum 2 预设**：可将 Ableton Live 中 Serum 1（VST2）的预设导出为 `.fxp`，供 Serum 2 加载。导出会完整保留原始预设数据中保存的所有音色参数数值。加载后请核对参数和播放效果，并确认自定义波表或其他外部素材可用。
+- **Studio One**：也适用于 Studio One 的插件迁移和重新扫描流程。Serum 2 可以在 Studio One 中加载导出的 `.fxp`。本仓库的工程改写脚本支持 Ableton Live 的 `.als` 格式。
+- **Max for Live**：插件封装尚未得到全面验证。界面、参数映射或自动化可能因插件而异，建议先在工程副本中测试。
+
+本工具按现状提供。部分功能可能出现兼容性问题，使用者需自行确认修改和播放效果。
+
+兼容性参考：[Xfer Records 的 Serum 2 升级说明](https://support.xferrecords.com/article/58-how-to-upgrade-from-serum-1-to-serum-2)。
 
 ## English
 
@@ -48,6 +72,18 @@ Audio Plugin Manager is an AI agent skill and a set of Python tools for maintain
 
 Back up your Live Sets and review the example paths before running scripts. After a migration, open the Set in Live and verify the plugins, presets, samples, and automation before checking playback.
 
+### Test status and disclaimer
+
+- **Batch upgrades and cross-platform migration.** The author previously tested both workflows, and the projects tested worked as expected. Other plugin versions and project combinations still need broader testing.
+- **Automatic backups.** The upgrade script creates `.als.bak_upg` next to the source Set before writing. The cross-platform converter creates `.als.bak_os`. Both scripts preserve existing sidecar backups. Pass `--backup-dir` to the upgrade script to also copy the current `.als` to a separate directory before it is changed. Back up the full project folder and external assets separately.
+- **Serum 1 → Serum 2 presets.** Extract Serum 1 (VST2) presets from Ableton Live as `.fxp` files for Serum 2. The export preserves the complete original preset data, including all saved sound-design parameter values. After import, check the settings, playback, and availability of custom wavetables or other external assets.
+- **Studio One.** The workflow also covers relocating and rescanning plugins in Studio One. Serum 2 can load the exported `.fxp` in Studio One. The project-rewriting scripts in this repository target Ableton Live Sets (`.als`).
+- **Max for Live.** Plugin wrapping has limited test coverage. UI, parameter mapping, and automation may vary by plugin. Test on a copy of the Set first.
+
+This tool is provided as is. Some features may have compatibility issues. Verify the project changes and playback before relying on the result.
+
+See [Xfer Records’ Serum 2 upgrade FAQ](https://support.xferrecords.com/article/58-how-to-upgrade-from-serum-1-to-serum-2) for preset compatibility.
+
 ## 日本語
 
 Audio Plugin Manager は、Ableton Live の Live セット（`.als`）とオーディオプラグインを管理するための AI エージェント向けスキルと Python ツール集です。VST2、VST3、CLAP のインストール状況を調べ、プロジェクトでの使用状況と照合して、重複インストールを確認できます。
@@ -57,6 +93,18 @@ Audio Plugin Manager は、Ableton Live の Live セット（`.als`）とオー�
 - **Max for Live との連携**：`vst~` で VST2／VST3 を `.amxd` デバイスに組み込み、よく使うパラメーターを Live のデバイスパネルで操作・オートメーションする手順を紹介します。
 
 作業前に Live セットをバックアップし、サンプルコマンドのパスを確認してください。移行後は Live でセットを開き、プラグイン、プリセット、サンプル、オートメーションと再生結果を確認してください。
+
+### 動作確認状況と免責事項
+
+- **一括アップグレードと OS 間の移行**：作者が両方の手順を実際に試し、検証したプロジェクトで問題なく使えることを確認しています。その他のプラグインのバージョンやプロジェクトの組み合わせについては、検証が完了していません。
+- **自動バックアップ**：アップグレード前に元の `.als` と同じフォルダーへ `.als.bak_upg` を、OS 間の変換前には `.als.bak_os` を作成します。同名のバックアップがある場合はそのまま保持します。アップグレード時に `--backup-dir` を指定すると、変更前の `.als` が指定先にもコピーされます。プロジェクトフォルダー全体や外部素材は別途バックアップしてください。
+- **Serum 1 → Serum 2 のプリセット移行**：Ableton Live の Serum 1（VST2）からプリセットを `.fxp` として書き出し、Serum 2 で読み込めます。書き出し時に元のプリセットデータを保持するため、保存されている音色パラメーターの値はすべてそのまま引き継がれます。読み込み後はパラメーターと再生結果を確認し、カスタムウェーブテーブルなどの外部素材が利用できることも確認してください。
+- **Studio One**：Studio One でもプラグインの移動と再スキャンの手順を利用できます。書き出した `.fxp` は Studio One 上の Serum 2 で読み込めます。このリポジトリのプロジェクト書き換えスクリプトは Ableton Live セット（`.als`）に対応しています。
+- **Max for Live**：プラグインのラッピングは十分に検証されていません。画面表示、パラメーターの割り当て、オートメーションの動作はプラグインによって異なる場合があります。まずセットのコピーでお試しください。
+
+本ツールは現状のまま提供されます。一部の機能で互換性の問題が発生する可能性があるため、変更内容と再生結果はご自身でご確認ください。
+
+互換性については [Xfer Records の Serum 2 アップグレード FAQ](https://support.xferrecords.com/article/58-how-to-upgrade-from-serum-1-to-serum-2) をご覧ください。
 
 ---
 
