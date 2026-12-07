@@ -68,7 +68,7 @@ Audio Plugin Manager 是一套以 Ableton Live（`.als`）專案為主的 AI 技
 - **批次升級與跨系統搬移**：作者先前已實測這兩項流程，測試過的專案皆可正常使用。其他外掛版本與專案組合尚未全面驗證。
 - **自動備份**：升級前會自動在原始 `.als` 旁建立 `.als.bak_upg`，跨系統轉換前則建立 `.als.bak_os`。同名備份已存在時會保留原檔。升級時若加上 `--backup-dir`，會額外將本次處理前的 `.als` 複製到指定資料夾。自動備份涵蓋 `.als`，操作前請另外備份整個專案資料夾與外部素材。
 - **Serum 1 → Serum 2 預設**：可將 Ableton Live 內 Serum 1（VST2）的預設匯出為 `.fxp`，供 Serum 2 載入。匯出會完整保留原始預設資料中儲存的所有音色參數數值。載入後請核對參數與播放結果，並確認自訂波表或其他外部素材可用。
-- **Studio One**：也適用於 Studio One 的外掛搬移與重新掃描流程。Serum 2 可在 Studio One 載入匯出的 `.fxp`。本儲存庫的專案改寫腳本支援 Ableton Live 的 `.als` 格式。
+- **Studio One／Studio Pro**：技能涵蓋外掛搬移、重新掃描與相容的 `.song` 專案遷移檢查，包括外掛狀態、裝置識別、自動化與素材。本儲存庫附帶的專案轉換腳本處理 Ableton Live `.als`，`.song` 轉換需依外掛與專案個別處理。移除重複外掛前，請先核對各 DAW 的掃描位置與專案引用。
 - **Max for Live**：外掛封裝尚未全面實證。介面、參數映射或自動化可能因外掛而異，建議先在專案副本中測試。
 
 本工具依現況提供。部分功能可能出現相容性問題，使用者須自行確認變更及播放結果。
@@ -113,7 +113,7 @@ Audio Plugin Manager 是一套面向 Ableton Live 工程（`.als`）的 AI 技�
 - **批量升级和跨系统迁移**：作者此前已实际测试这两项流程，测试过的工程均可正常使用。其他插件版本和工程组合尚未得到全面验证。
 - **自动备份**：升级前会自动在原始 `.als` 旁创建 `.als.bak_upg`，跨系统转换前则创建 `.als.bak_os`。如果同名备份已经存在，会保留原有备份。升级时加上 `--backup-dir`，会额外将本次处理前的 `.als` 复制到指定文件夹。自动备份覆盖 `.als` 文件，操作前请另外备份整个工程文件夹及外部素材。
 - **Serum 1 → Serum 2 预设**：可将 Ableton Live 中 Serum 1（VST2）的预设导出为 `.fxp`，供 Serum 2 加载。导出会完整保留原始预设数据中保存的所有音色参数数值。加载后请核对参数和播放效果，并确认自定义波表或其他外部素材可用。
-- **Studio One**：也适用于 Studio One 的插件迁移和重新扫描流程。Serum 2 可以在 Studio One 中加载导出的 `.fxp`。本仓库的工程改写脚本支持 Ableton Live 的 `.als` 格式。
+- **Studio One／Studio Pro**：技能涵盖插件迁移、重新扫描及兼容的 `.song` 工程迁移检查，包括插件状态、设备标识、自动化和素材。本仓库附带的工程转换脚本处理 Ableton Live `.als`，`.song` 转换需根据插件和工程分别处理。移除重复插件前，请先核对各 DAW 的扫描位置和工程引用。
 - **Max for Live**：插件封装尚未得到全面验证。界面、参数映射或自动化可能因插件而异，建议先在工程副本中测试。
 
 本工具按现状提供。部分功能可能出现兼容性问题，使用者需自行确认修改和播放效果。
@@ -158,7 +158,7 @@ Adjust the example paths for your system before running anything. The scan direc
 - **Batch upgrades and cross-platform migration.** The author previously tested both workflows, and the projects tested worked as expected. Other plugin versions and project combinations still need broader testing.
 - **Automatic backups.** The upgrade script creates `.als.bak_upg` next to the source Set before writing. The cross-platform converter creates `.als.bak_os`. Both scripts preserve existing sidecar backups. Pass `--backup-dir` to the upgrade script to also copy the current `.als` to a separate directory before it is changed. Back up the full project folder and external assets separately.
 - **Serum 1 → Serum 2 presets.** Extract Serum 1 (VST2) presets from Ableton Live as `.fxp` files for Serum 2. The export preserves the complete original preset data, including all saved sound-design parameter values. After import, check the settings, playback, and availability of custom wavetables or other external assets.
-- **Studio One.** The workflow also covers relocating and rescanning plugins in Studio One. Serum 2 can load the exported `.fxp` in Studio One. The project-rewriting scripts in this repository target Ableton Live Sets (`.als`).
+- **Studio One / Studio Pro.** The skill covers relocating and rescanning plugins and checking compatible `.song` migrations, including plugin state, device identity, automation, and media. The bundled conversion scripts target Ableton Live `.als` files. `.song` conversions require project- and plugin-specific handling. Before removing duplicates, check each DAW's scan locations and project references.
 - **Max for Live.** Plugin wrapping has limited test coverage. UI, parameter mapping, and automation may vary by plugin. Test on a copy of the Set first.
 
 This tool is provided as is. Some features may have compatibility issues. Verify the project changes and playback before relying on the result.
@@ -203,7 +203,7 @@ Antigravity と Codex のデスクトップアプリで動作確認済みです�
 - **一括アップグレードと OS 間の移行**：作者が両方の手順を実際に試し、検証したプロジェクトで問題なく使えることを確認しています。その他のプラグインのバージョンやプロジェクトの組み合わせについては、検証が完了していません。
 - **自動バックアップ**：アップグレード前に元の `.als` と同じフォルダーへ `.als.bak_upg` を、OS 間の変換前には `.als.bak_os` を作成します。同名のバックアップがある場合はそのまま保持します。アップグレード時に `--backup-dir` を指定すると、変更前の `.als` が指定先にもコピーされます。プロジェクトフォルダー全体や外部素材は別途バックアップしてください。
 - **Serum 1 → Serum 2 のプリセット移行**：Ableton Live の Serum 1（VST2）からプリセットを `.fxp` として書き出し、Serum 2 で読み込めます。書き出し時に元のプリセットデータを保持するため、保存されている音色パラメーターの値はすべてそのまま引き継がれます。読み込み後はパラメーターと再生結果を確認し、カスタムウェーブテーブルなどの外部素材が利用できることも確認してください。
-- **Studio One**：Studio One でもプラグインの移動と再スキャンの手順を利用できます。書き出した `.fxp` は Studio One 上の Serum 2 で読み込めます。このリポジトリのプロジェクト書き換えスクリプトは Ableton Live セット（`.als`）に対応しています。
+- **Studio One／Studio Pro**：プラグインの移動と再スキャン、対応する `.song` プロジェクトの移行確認を支援します。プラグインの状態、デバイス識別子、オートメーション、素材を確認します。付属の変換スクリプトは Ableton Live の `.als` 用で、`.song` の変換にはプロジェクトとプラグインごとの対応が必要です。重複プラグインを削除する前に、各 DAW のスキャン先とプロジェクトでの使用状況を確認してください。
 - **Max for Live**：プラグインのラッピングは十分に検証されていません。画面表示、パラメーターの割り当て、オートメーションの動作はプラグインによって異なる場合があります。まずセットのコピーでお試しください。
 
 本ツールは現状のまま提供されます。一部の機能で互換性の問題が発生する可能性があるため、変更内容と再生結果はご自身でご確認ください。
