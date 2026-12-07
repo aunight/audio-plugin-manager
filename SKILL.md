@@ -10,14 +10,14 @@ Comprehensive lifecycle management for VST2, VST3, CLAP, and Max for Live (M4L) 
 
 ## Core Safety Invariants
 
-1. **Zero Data Loss on Project Modifications**:
-   - Never modify an `.als` project file without creating a local `.als.bak_upg` backup and a timestamped central backup in `_Backup_Batch_Upgrade_<date>/`.
-   - Before writing back to `.als`, always verify the modified XML with `xml.etree.ElementTree.fromstring()` to ensure 100% parsing integrity.
+1. **Backups and project integrity**:
+   - Before modifying a project, create a restorable backup of its current state. Preserve directory structure and distinguish same-named files in batch backups.
+   - Before writing back to `.als`, verify that the modified XML parses. Then check the result in the DAW.
 2. **Drive & Path Discipline**:
-   - Never store unnecessary symlinks, caches, or binaries on drive `C:`. Keep all primary VST libraries, wrapper caches, and symlinks on dedicated storage drives (e.g., `B:`).
-   - When deleting legacy/duplicate plugins, confirm whether other active projects still reference them.
+   - Check every affected DAW's actual scan locations, plugin versions and project references before relocating or removing a duplicate. A copy that appears redundant in one DAW may be required by another.
+   - Keep a restorable copy until affected projects and plugin discovery have been checked in their respective DAWs.
 3. **Sound Fidelity Preservation on VST2 ➔ VST3 Migrations**:
-   - VST2 stores plugin state as hex-encoded Zlib `<Buffer>` chunks; VST3 stores `<ProcessorState>` in vendor-specific formats.
+   - In Ableton Live projects, VST2 `<Buffer>` and VST3 `<ProcessorState>` can hold vendor-specific state. Compression and structure vary by plugin.
    - When migrating across architectures (e.g., Serum 1 VST2 ➔ Serum 2 VST3), **always extract the raw patch data into standard `.fxp` preset files first** and place them in the project's `Presets/` folder and the vendor's User Presets folder.
 4. **Metadata-Driven Offloading**:
    - When offloading/retiring plugins to cold storage, always write an adjacent `.plugoff-meta.json` containing the original absolute path, architecture, file size, and timestamp for 1-click restoration.
@@ -32,7 +32,7 @@ Scan installed plugins and cross-reference them against all DAW project files to
 ```bash
 python D:/Skills/audio-plugin-manager/scripts/audit_plugins.py
 ```
-- **Duplicate Rule**: If a VST3 exists on both `C:\Program Files\Common Files\VST3` and `B:\VST3`, preserve drive `B:` and delete the duplicate on `C:` to free space.
+- Check the DAW's configured and standard VST3 scan locations before choosing which copy to retain. Studio One / Studio Pro may depend on a standard VST3 location even when Live finds a custom directory.
 - **Unused Rule**: Cross-reference against the project scan. Never delete a plugin without user confirmation.
 
 ---
@@ -49,6 +49,8 @@ python D:/Skills/audio-plugin-manager/scripts/batch_upgrade_als.py "B:/Abelton L
 ```
 For plugin IDs and XML tags, see [references/plugin_migration_matrix.md](references/plugin_migration_matrix.md).
 
+The bundled script creates `.als.bak_upg` only if it does not already exist. A central copy is created only when `--backup-dir` is supplied, and uses the project basename, so same-named projects can overwrite one another. For repeated or batch work, create distinct timestamped backups preserving relative paths before running it. XML parsing alone does not verify plugin state or playback.
+
 ---
 
 ### Mode 3: Cross-Architecture Migration & Preset Extraction
@@ -63,6 +65,10 @@ When upgrading plugins across incompatible binary formats (e.g. Serum VST2 ➔ S
    - Replace `<VstPluginInfo>` inside `<PluginDesc>` with the verified `<Vst3PluginInfo>` template.
    - Save the converted project as `<ProjectName> (Converted).als`.
    - See [references/als_xml_structure.md](references/als_xml_structure.md) for detailed node structures.
+
+Before replacement, inventory each instance, its saved state, configured parameters, automation targets and envelopes. Stage conversions separately and compare plugin identities, parameter mappings and unchanged project structure. Load each resulting preset in the target plugin, check relevant values and render representative audio. Verify automation and playback in the DAW when possible. A successful load, nonzero render or byte match by itself does not establish identical sound or automation. Preserve original states and project backups.
+
+The included extraction script targets VST2 buffers and wraps the raw state in FXP; it does not automatically convert every instance into a working Serum 2 project or prove that all parameters and external assets are preserved.
 
 ---
 
@@ -83,11 +89,13 @@ python D:/Skills/audio-plugin-manager/scripts/offload_plugin.py restore "A:/VST/
 Wrap third-party VST2/VST3 plugins into `.amxd` devices to expose core parameters directly in Ableton Live's bottom device rack without opening floating GUI windows.
 
 - **`vst~` Object Configuration**:
-  - Always hardcode the exact path or use dynamic search: `vst~ "B:/VST3/Plugin.vst3"`.
+  - Resolve the installed plugin path or use a supported dynamic lookup: `vst~ "B:/VST3/Plugin.vst3"`.
   - Set `parameter_enable: 1` on all UI knobs (`live.dial`, `live.slider`, `live.tab`) to enable Live parameter automation.
   - Set parameter properties: `_parameter_shortname`, `_parameter_longname`, `_parameter_range`, and `_parameter_unitstyle`.
 - **Target Location**:
   - Deploy `.amxd` to `B:\AL\Ableton\User Library\Presets\Audio Effects\Max Audio Effect\` and `B:\AL\Ableton\User Library\Device\`.
+
+Test each wrapper in Live for plugin loading, parameter mapping, automation, state persistence and reopening. When editing binary `.amxd` containers, preserve their chunk offsets and length fields; a parseable patch alone does not prove a working device.
 
 ---
 
@@ -112,3 +120,9 @@ Resolve cross-platform path incompatibilities and convert platform-locked macOS 
    - Automatically saves `.als.bak_os` backup before writing.
    - Validates XML tree parsing before file save.
    - See [references/cross_os_migration.md](references/cross_os_migration.md) for full AU/VST3 mapping rules.
+
+The bundled converter changes references and paths; it does not establish that AU state, plugin IDs or automation translate correctly. Validate each plugin-specific mapping and state in the target DAW.
+
+### Studio One / Studio Pro Song Migration
+
+For compatible ZIP-based `.song` files, inspect the archive and retain all unrelated entries. Device references and preset paths may appear in `Devices/audiomixer.xml`, with automation identities in `Song/song.xml`. AU preset state and VST2/VST3 state are plugin-specific; do not assume a generic identity or state conversion works. Use verified mappings and actual target-plugin state where available, stage a separate copy, check archive integrity and changed identities, then open the song in the target DAW to verify missing devices, settings, automation, media and playback. The included scripts target `.als`; no general-purpose `.song` converter is bundled.
