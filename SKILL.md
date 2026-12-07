@@ -1,7 +1,7 @@
 ---
 name: audio-plugin-manager
 description: >-
-  Audit, upgrade, migrate, offload, and wrap VST2/VST3/CLAP plugins across DAW projects (especially Ableton Live), extract presets from project chunks, clean plugin directories, and convert projects across operating systems (macOS <-> Windows).
+  Audit, upgrade, migrate, offload, and wrap VST2/VST3/CLAP plugins across DAW projects (especially Ableton Live), extract presets from project chunks, clean plugin directories, and convert projects across operating systems (macOS and Windows).
 ---
 
 # Audio Plugin Manager
