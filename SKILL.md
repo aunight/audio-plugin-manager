@@ -70,6 +70,10 @@ Before replacement, inventory each instance, its saved state, configured paramet
 
 The included extraction script targets VST2 buffers and wraps the raw state in FXP; it does not automatically convert every instance into a working Serum 2 project or prove that all parameters and external assets are preserved.
 
+For Serum 1 to Serum 2, check the target plugin's Serum 1 compatibility mode and preserve both VST3 component and controller state. Match configured automation by verified parameter IDs and behavior, including effect-specific proxy mappings, rather than by label or list position alone. Stop on unmapped controls. Compare the reloaded state with the staged preset, document numerical tolerances and inspect remaining differences, including embedded wavetable data. The prior 152-preset batch loaded and rendered in an independent host, but one preset retained wavetable differences after tolerance checks and the projects were not individually played in Live during that validation.
+
+Before deploying staged project changes, compare each source file's hash with its backed-up version, then confirm the deployed files match the verified staged copies. If the source has changed or has unsaved DAW edits, resolve that state before replacing it.
+
 ---
 
 ### Mode 4: Offloading & Cold Archival (`plugoff`)
